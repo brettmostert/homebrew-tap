@@ -1,6 +1,6 @@
 cask "agent-command" do
-  version "0.103.2"
-  sha256 "8ea2c65e7ca68a2130e0003a9a4ebc3a8a7cf61f530e9c5badd95904e87a6405"
+  version "0.103.3"
+  sha256 "8df5291d21780432dade3fdb05a0ba1e0a30432c3d33cf0d0fa4d86c2002cb75"
 
   url "https://github.com/brettmostert/homebrew-tap/releases/download/agent-command-v#{version}/AgentCommand.zip"
   name "Agent Command"
@@ -20,11 +20,9 @@ cask "agent-command" do
     args:       ["-c", '/usr/bin/xattr -dr com.apple.quarantine "$0"', "#{staged_path}/Agent Command.app"],
   }
 
-  # acmd init: the hooks and the service, with acmd's path. A failure here
-  # mustn't fail the install: the app offers setup on launch.
-  postflight_steps do
-    run "bin/acmd", args: ["init"], base: :homebrew_prefix, must_succeed: false
-  end
+  # No acmd init here: Homebrew runs install steps with HOME set to a
+  # throwaway folder, so it would set up nothing, and it would stop the
+  # service you have. acmd's daemon sets acmd up when the app first starts it.
 
   # Upgrades run this too. acmd keeps running: it's the formula's.
   uninstall quit: "com.brettmostert.agent-command"
@@ -41,8 +39,8 @@ cask "agent-command" do
 
   caveats <<~EOS
     Agent Command isn't notarized, so this install cleared macOS's quarantine flag
-    for it. It runs acmd from the acmd formula, which it installed, and set up its
-    Claude Code hooks and service. Run acmd to open it.
+    for it. It runs acmd from the acmd formula, which it installed. Run acmd to
+    open it: the first time, acmd sets up its Claude Code hooks and service.
 
     To let scheduled jobs wake the Mac shortly before they run, run
     acmd schedule wake on (it asks for your password once).
