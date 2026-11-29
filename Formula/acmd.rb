@@ -1,7 +1,7 @@
 class Acmd < Formula
   desc "Run AI coding agents and terminals as sessions you reach from any machine"
   homepage "https://github.com/brettmostert/homebrew-tap"
-  version "0.103.2"
+  version "0.103.3"
   license "MIT"
 
   on_macos do
@@ -10,18 +10,18 @@ class Acmd < Formula
 
     on_arm do
       url "https://github.com/brettmostert/homebrew-tap/releases/download/agent-command-v#{version}/acmd-#{version}-darwin-arm64.tar.gz"
-      sha256 "37f37a590645c11e169a50dcde73c4444121f2565c14b77cc75346301de34aa9"
+      sha256 "3c25db925acefda1912ad1c0c7912dae2c231e4c82cc0568c2a616c2a1126f0d"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/brettmostert/homebrew-tap/releases/download/agent-command-v#{version}/acmd-#{version}-linux-arm64.tar.gz"
-      sha256 "4684de69a458453a50bc6602d8c8d721678d226a52ba22cbc407a02c1675e10c"
+      sha256 "bd44c2b83ae739ea955f850ef90d300e7765022b06982c7c9179b2a70e13ee17"
     end
     on_intel do
       url "https://github.com/brettmostert/homebrew-tap/releases/download/agent-command-v#{version}/acmd-#{version}-linux-amd64.tar.gz"
-      sha256 "3ab1553e21b29c0f9ce63af923d822e701b6f188cb358e523376006b48bfe6df"
+      sha256 "c86b5a4460f3e7d27bf680add25fc943a5f42ff0c53f8dbad8479922c07fc905"
     end
   end
 
@@ -36,22 +36,18 @@ class Acmd < Formula
     libexec.install "libexec/acmd-speech", "libexec/mlx.metallib" if OS.mac?
   end
 
-  # acmd init writes in your home folder, which Homebrew's sandbox allows only
-  # for the folders named here. If it fails anyway, the caveats say to run it.
-  post_install_steps do
-    run "bin/acmd", args: ["init"], base: :opt_prefix, must_succeed: false, print_stderr: false,
-        writable_paths: [".claude", ".config", ".local/state", ".gemini", "Library/LaunchAgents"],
-        writable_base: :home
-  end
+  # No acmd init here: Homebrew runs install steps with HOME set to a
+  # throwaway folder, so it would set up nothing, and it would stop the
+  # service you have. acmd sets itself up the first time it runs.
 
   def caveats
     <<~EOS
-      If `acmd doctor` says acmd isn't set up, run:
-        acmd init
-      It adds the Claude Code hooks, saves your login shell's environment and
-      installs the service that runs acmd's daemon: from boot on Linux and WSL2,
-      from login on macOS. It's safe to run again. WSL2 needs systemd turned on
-      for the service ([boot] systemd=true in /etc/wsl.conf).
+      acmd sets itself up the first time it runs: it adds the Claude Code hooks,
+      saves your login shell's environment and installs the service that runs
+      acmd's daemon, from boot on Linux and WSL2 and from login on macOS. Run
+      any acmd command, or open the app, to start it. `acmd init` does the same
+      by hand, and is safe to run again. WSL2 needs systemd turned on for the
+      service ([boot] systemd=true in /etc/wsl.conf).
 
       Upgrades need nothing more: within a minute the daemon restarts on the
       new version by itself, and sessions keep running.
