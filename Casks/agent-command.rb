@@ -1,6 +1,6 @@
 cask "agent-command" do
-  version "0.104.1"
-  sha256 "be113588946efebbb5cf33bb6f72cc87503feb594bc745a96a96c3f6c9efb1ee"
+  version "0.105.0"
+  sha256 "7710b8b680b64051c64a11a3c7d1a1a482a33764646ac99f8c5135261af98710"
 
   url "https://github.com/brettmostert/homebrew-tap/releases/download/agent-command-v#{version}/AgentCommand.zip"
   name "Agent Command"
