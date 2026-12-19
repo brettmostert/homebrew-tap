@@ -1,7 +1,7 @@
 class Acmd < Formula
   desc "Run AI coding agents and terminals as sessions you reach from any machine"
   homepage "https://github.com/brettmostert/homebrew-tap"
-  version "0.131.1"
+  version "0.132.0"
   license "MIT"
 
   on_macos do
@@ -10,18 +10,18 @@ class Acmd < Formula
 
     on_arm do
       url "https://github.com/brettmostert/homebrew-tap/releases/download/agent-command-v#{version}/acmd-#{version}-darwin-arm64.tar.gz"
-      sha256 "78a11467d1dd02fed5e9b5b0a1743b625d3acba1923da1d1b33ff1eb624bf61d"
+      sha256 "550db365a4ffb8488e419eaf9e29540fc7ab0c4a88fe3efeac3b7decbea5ca5c"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/brettmostert/homebrew-tap/releases/download/agent-command-v#{version}/acmd-#{version}-linux-arm64.tar.gz"
-      sha256 "431395939386e7c0f49e7f025647d984e9663a940a3d8007401ce4413eea4e19"
+      sha256 "7c102479f7e8511e3a4d3474fb135f728435136b68e31d28cabb8e93823d91ed"
     end
     on_intel do
       url "https://github.com/brettmostert/homebrew-tap/releases/download/agent-command-v#{version}/acmd-#{version}-linux-amd64.tar.gz"
-      sha256 "03124e426501452c052406aa80c24502114a0f315f37806a4d2ede3a1c406849"
+      sha256 "d45981a39de03da46adc267318fcd187d41867ac135fe0d477afc38adf2b2446"
     end
   end
 
