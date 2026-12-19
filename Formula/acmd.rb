@@ -1,7 +1,7 @@
 class Acmd < Formula
   desc "Run AI coding agents and terminals as sessions you reach from any machine"
   homepage "https://github.com/brettmostert/homebrew-tap"
-  version "0.134.0"
+  version "0.135.0"
   license "MIT"
 
   on_macos do
@@ -10,18 +10,18 @@ class Acmd < Formula
 
     on_arm do
       url "https://github.com/brettmostert/homebrew-tap/releases/download/agent-command-v#{version}/acmd-#{version}-darwin-arm64.tar.gz"
-      sha256 "5d6b439b1933bc7b1adf6bf1e35232f0f246c355bee9d36ce4ec398355f05224"
+      sha256 "6c02333913c556126362c20fab69bce1d1b01ad4814a32b3ac46ba81437f0a19"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/brettmostert/homebrew-tap/releases/download/agent-command-v#{version}/acmd-#{version}-linux-arm64.tar.gz"
-      sha256 "d88539668b6ca811e0d9e632c74572a9c86aec77f01fb44880ea531de99a6e14"
+      sha256 "0ccb1df7542f919d7caddcd5733bb41682881c1c78be4a57d3e201885412db10"
     end
     on_intel do
       url "https://github.com/brettmostert/homebrew-tap/releases/download/agent-command-v#{version}/acmd-#{version}-linux-amd64.tar.gz"
-      sha256 "d571ec67e6299a2b8cd12e30d0fd6c91dfeacbcde3e156a5147c709506fccd2d"
+      sha256 "d5ace79ec82481c746565be4ead01e7a2bcdbc929ed55e708207a9e968591b35"
     end
   end
 
@@ -31,9 +31,8 @@ class Acmd < Formula
 
   def install
     bin.install "bin/acmd", "bin/agent-command"
-    # The speech engine, which acmd finds in ../libexec. MLX looks for its
-    # shaders next to it.
-    libexec.install "libexec/acmd-speech", "libexec/mlx.metallib" if OS.mac?
+    # The speech engine, which acmd finds in ../libexec.
+    libexec.install "libexec/acmd-speech"
   end
 
   # No acmd init here: Homebrew runs install steps with HOME set to a
